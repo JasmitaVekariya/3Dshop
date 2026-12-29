@@ -1,0 +1,16 @@
+services:
+  forma:
+    build: .
+    container_name: forma-3d-studio
+    ports:
+      - "3001:3001"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./image:/app/image:ro
+      - forma_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  forma_data:
